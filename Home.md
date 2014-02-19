@@ -46,12 +46,10 @@ Within the Jasmine spec file we get the screen size (width and height) so we can
     'use strict';
 
     var screen = {
-        width: $(window).width(),
-        height: $(window).height()
-    },
+            width: $(window).width(),
+            height: $(window).height()
+        },
         viewport = screen.width + 'x' + screen.height;
-
-    // see viewjazzle-config.js for the viewports under test
 
     describe('Homepage viewport tests ' + viewport, function () {
         it('Mobile menu visible', function () {
