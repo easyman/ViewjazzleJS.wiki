@@ -21,7 +21,7 @@ phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/
 /* define your viewjazzle configuration */
 exports.consoleReporter = 'jasmine.teamcity_console_reporter.js';
 exports.jasmineReporter = 'TeamcityReporter';
-exports.testMessage = {
+exports.testMessages = {
 	testFailed: 'testFailed',
 	testSuiteFinished: 'testSuiteFinished'
 };
@@ -71,6 +71,14 @@ I found a great TeamCity reporter by Larry Myers (https://github.com/larrymyers)
 
 #### Tap
 Based on the work done with the TeamCity reporter, I created a basic Tap reporter, again this is included in the repo in the \lib\jasmine-1.3.0 folder.
+
+**You will need to modify the viewjazzle-config.js file when using the Tap reporter**
+
+```
+exports.testMessages = {
+	testFailed: 'not ok',
+	...
+```
 
 #### Other
 You should be able to create your own reporter based on these customisations, feel free to write your own.
