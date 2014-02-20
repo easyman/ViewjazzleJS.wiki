@@ -13,7 +13,6 @@ _You will need to write a custom reporter that can group tests in a similar way 
 ### Command-line
 ```
 phantomjs viewjazzle.js [specfilepath] [url]
-
 phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/
 ```
 
