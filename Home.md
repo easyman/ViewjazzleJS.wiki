@@ -82,7 +82,7 @@ exports.testMessages = {
 exports.render = true;
 ```
 
-#### Other repoerters
+#### Other reporters
 You should be able to create your own reporter based on these customisations, feel free to write your own.
 
 ### Related sources
