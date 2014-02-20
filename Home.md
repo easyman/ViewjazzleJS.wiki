@@ -5,7 +5,9 @@ ViewjazzleJS provides a mechanism for running Jasmine tests for multiple web UI 
 * Defines a parametrised input to PhantomJS e.g. phantomjs viewjazzle.js [jasmine-spec-file] [target-url].
 * Provides a configuration module to define the viewport sizes (responsive modes) and additional parameters.
 * Option to render image of failed tests.
-* Option to provide configuration of Jasmine Reporter with TeamCity - (you will need to write a custom reporter that can group tests in a similar way the TeamCity reporter does if you want to use ViewjazzleJS with any other Jasmine console reporter). An example Tap reporter is also provided.
+* Option to provide configuration of Jasmine Console Reporter - default set to TeamCity.
+
+_You will need to write a custom reporter that can group tests in a similar way to the TeamCity reporter if you want to use ViewjazzleJS with any other Jasmine console reporter. An example Tap reporter is also provided in the repo._
 
 ## Usage
 ### Command-line
@@ -19,7 +21,7 @@ phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/
 ```
 /* global exports */
 /* define your viewjazzle configuration */
-exports.consoleReporter = 'jasmine.teamcity_console_reporter.js';
+exports.consoleReporter = 'jasmine.vj_teamcity_console_reporter.js';
 exports.jasmineReporter = 'TeamcityReporter';
 exports.testMessages = {
 	testFailed: 'testFailed',
@@ -31,9 +33,29 @@ exports.render = false;
 exports.timeout = 10000;
 exports.viewports = [{ width: 1400, height: 768 }, { width: 1024, height: 768 }, { width: 768, height: 1024 }, { width: 320, height: 640 }];
 ```
+#### exports.consoleReporter
+Filename of the console reporter you want to use.
+
+#### exports.jasmineReporter
+Reporter name - related to the exports.consoleReporter specified above.
+
+#### exports.testMessages
+Tells viewjazzle what test messages to look for when managing the message logs coming from the console reporter.
 
 #### exports.jsLibraryPath
-if you need to load jQuery or any other JS library into the web page under test (because it is not loaded as part of the target URL page) then specify the library file-path and name.
+When you require jQuery or any other JS library to be loaded into the web page under test.
+
+#### exports.libPath
+Jasmine test library path.
+
+#### exports.render
+Render failed tests to file.
+
+#### exports.timeout
+Duration in ms before exiting viewjazzle if something goes wrong.
+
+#### exports.viewports 
+The array of view-port sizes you wish to test. This tells PhantomJS what size page to use when running the tests. The suite of tests are run entirely under each viewport size.
 
 ### Jamsine Spec file example
 Write your Jasmine tests as usual. However, there are some specific points to be aware of. Firstly, PhantomJS iterates over each test case at each of the viewport sizes (your tests will run N number of times for the number of viewport sizes you define in your config module). Secondly, we are using jQuery to do the DOM selection as well as define the viewport size within the tests. You may wish to use your own native selectors or JS library, in which case, simply write your spec file accordingly.
@@ -72,8 +94,12 @@ I found a great TeamCity reporter by Larry Myers (https://github.com/larrymyers)
 #### Tap
 Based on the work done with the TeamCity reporter, I created a basic Tap reporter, again this is included in the repo in the \lib\jasmine-1.3.0 folder.
 
-**You will need to modify the viewjazzle-config.js file when using the Tap reporter** if want to render failed tests. This basically tells viewjazzle what a failed message looks like so it can render the failure.
-
+**You will need to modify the viewjazzle-config.js file when using the Tap reporter** 
+```
+exports.consoleReporter = 'jasmine.vj_tap_console_reporter.js';
+exports.jasmineReporter = 'TapReporter';
+```
+If want to render failed tests you need to tell viewjazzle what a failed message looks like so it can catch the failure. The following modification of viewjazzle-config is also needed:
 ```
 exports.testMessages = {
 	testFailed: 'not ok',
