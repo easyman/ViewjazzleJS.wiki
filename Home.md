@@ -72,12 +72,13 @@ I found a great TeamCity reporter by Larry Myers (https://github.com/larrymyers)
 #### Tap
 Based on the work done with the TeamCity reporter, I created a basic Tap reporter, again this is included in the repo in the \lib\jasmine-1.3.0 folder.
 
-**You will need to modify the viewjazzle-config.js file when using the Tap reporter**
+**You will need to modify the viewjazzle-config.js file when using the Tap reporter** if want to render failed tests. This basically tells viewjazzle what a failed message looks like so it can render the failure.
 
 ```
 exports.testMessages = {
 	testFailed: 'not ok',
 	...
+exports.render = true;
 ```
 
 #### Other
