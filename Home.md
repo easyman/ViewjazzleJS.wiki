@@ -78,10 +78,11 @@ Based on the work done with the TeamCity reporter, I created a basic Tap reporte
 exports.testMessages = {
 	testFailed: 'not ok',
 	...
+}
 exports.render = true;
 ```
 
-#### Other
+#### Other repoerters
 You should be able to create your own reporter based on these customisations, feel free to write your own.
 
 ### Related sources
