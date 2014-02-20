@@ -55,7 +55,7 @@ Render failed tests to file.
 Duration in ms before exiting viewjazzle if something goes wrong.
 
 #### exports.viewports 
-The array of view-port sizes you wish to test. This tells PhantomJS what size page to use when running the tests. The suite of tests are run entirely under each viewport size.
+Array of viewport sizes to test. Tells PhantomJS what size page to use when running tests. The suite of tests are run entirely for each viewport.
 
 ### Jamsine Spec file example
 Write your Jasmine tests as usual. However, there are some specific points to be aware of. Firstly, PhantomJS iterates over each test case at each of the viewport sizes (your tests will run N number of times for the number of viewport sizes you define in your config module). Secondly, we are using jQuery to do the DOM selection as well as define the viewport size within the tests. You may wish to use your own native selectors or JS library, in which case, simply write your spec file accordingly.
