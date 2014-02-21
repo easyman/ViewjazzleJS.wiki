@@ -18,7 +18,7 @@ phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/
 
 ### viewjazzle-config.js ###
 ```
-/* global exports */
+/*global exports */
 /* define your viewjazzle configuration */
 exports.consoleReporter = 'jasmine.vj_teamcity_console_reporter.js';
 exports.jasmineReporter = 'TeamcityReporter';
@@ -61,7 +61,7 @@ Write your Jasmine tests as usual. However, there are some specific points to be
 
 Within the Jasmine spec file we get the screen size (width and height) so we can run tests against these values. We output the viewport variable as part of the test name so we can see this in the console reporter.
 ```
-/* global window, describe, it, expect */
+/*global window, describe, it, expect */
 (function (window, $) {
 
     'use strict';
