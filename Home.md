@@ -7,7 +7,7 @@ ViewjazzleJS provides a mechanism for running Jasmine tests for multiple web UI 
 * Option to render image of failed tests.
 * Option to provide configuration of Jasmine Console Reporter - default set to TeamCity.
 
-_You will need to write a custom reporter that can group tests in a similar way to the TeamCity reporter if you want to use ViewjazzleJS with any other Jasmine console reporter. An example Tap reporter is also provided in the repo._
+_You will need to write a custom reporter that can group tests in a similar way to the custom TeamCity reporter if you want to use ViewjazzleJS with any other Jasmine console reporter. An example custom Tap reporter is also provided in the repo._
 
 ## Usage
 ### Command-line
