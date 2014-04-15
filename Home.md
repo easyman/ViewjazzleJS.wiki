@@ -14,7 +14,13 @@ _You will need to write a custom reporter that can group tests in a similar way 
 ```
 phantomjs viewjazzle.js [specfilepath] [url]
 phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/
+phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/ "cookie-name,cookie-value,cookie-name,cookie-value"
 ```
+
+###Cookies
+As you can see in the third example above, you may specify a string of name-value pairs for any cookies you may wish to set for the page you are going to run tests against.
+
+All cookies are cleared by default, and then set again for each responsive mode under test.
 
 ### viewjazzle-config.js ###
 ```
