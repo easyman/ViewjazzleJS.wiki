@@ -12,7 +12,7 @@ _You will need to write a custom reporter that can group tests in a similar way 
 ## Usage
 ### Command-line
 ```
-phantomjs viewjazzle.js [specfilepath] [url]
+phantomjs viewjazzle.js [specfilepath] [url] [cookie name-value pairs]
 phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/
 phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/ "cookie-name,cookie-value,cookie-name,cookie-value"
 ```
