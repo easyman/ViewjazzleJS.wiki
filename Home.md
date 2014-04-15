@@ -18,7 +18,7 @@ phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/ "cook
 ```
 
 ###Cookies
-As you can see in the third example above, you may specify a string of name-value pairs for any cookies you may wish to set for the page you are going to run tests against.
+As you can see in the third command-line example above, you may specify a string of name-value pairs for any cookies you need to set for the page you are going to run tests against.
 
 All cookies are cleared by default, and then set again for each responsive mode under test.
 
