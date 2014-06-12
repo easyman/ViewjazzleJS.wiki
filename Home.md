@@ -108,7 +108,7 @@ Based on the work done with the TeamCity reporter, I created a basic Tap reporte
 exports.consoleReporter = 'jasmine.vj_tap_console_reporter.js';
 exports.jasmineReporter = 'TapReporter';
 ```
-If want to render failed tests you need to tell viewjazzle what a failed message looks like so it can catch the failure. The following modification of viewjazzle-config is also needed:
+If you want to render failed tests you need to tell viewjazzle what a failed message looks like so it can catch the failure. The following modification of viewjazzle-config is also needed:
 ```
 exports.testMessages = {
 	testFailed: 'not ok',
