@@ -48,6 +48,9 @@ Reporter name - related to the exports.consoleReporter specified above.
 #### exports.testMessages
 Tells viewjazzle what test messages to look for when managing the message logs coming from the console reporter.
 
+#### exports.ignoreMessages
+An array of string values representing console messages that might be raised by PhantomJS but that you want to ignore.
+
 #### exports.jsLibraryPath
 When you require jQuery or any other JS library to be loaded into the web page under test.
 
