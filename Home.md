@@ -32,6 +32,7 @@ exports.testMessages = {
 	testFailed: 'testFailed',
 	testSuiteFinished: 'testSuiteFinished'
 };
+exports.ignoreMessages = ['minimal-ui'];
 exports.jsLibraryPath = '';
 exports.libPath = 'lib/jasmine-1.3.0/';
 exports.render = false;
