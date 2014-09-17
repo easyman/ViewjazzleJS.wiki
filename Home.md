@@ -2,19 +2,28 @@
 
 ViewjazzleJS provides a mechanism for running Jasmine tests for multiple web UI screen sizes using PhantomJS.
 
-* Defines a parameterised input to PhantomJS e.g. phantomjs viewjazzle.js [jasmine-spec-file] [target-url].
+* Defines a parameterised input to PhantomJS e.g. phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page
 * Provides a configuration module to define the viewport sizes (responsive modes) and additional parameters.
 * Option to render image of failed tests.
 * Option to provide configuration of Jasmine Console Reporter - default set to TeamCity.
 
 _You will need to write a custom reporter that can group tests in a similar way to the custom TeamCity reporter if you want to use ViewjazzleJS with any other Jasmine console reporter. An example custom Tap reporter is also provided in the repo._
 
-## Usage
+## Supports command-line named parameters (these also override and viewjazzle.config settings)
+-cookies "cookie-name,cookie-value,cookie-name,cookie-value" (string array-like values)
+-render true/false
+-reporter tap/teamcity
+-spec jasmine-spec-file-path.js
+-url http://domain/page
+-viewports [[1024,768][768,1024]] (array of viewports, the convention is [width,height])
+
+## Usage examples
 ### Command-line
 ```
-phantomjs viewjazzle.js [specfilepath] [url] [cookie name-value pairs]
-phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/
-phantomjs viewjazzle.js spec/your-jasmine-spec.js http://your.website.com/ "cookie-name,cookie-value,cookie-name,cookie-value"
+phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page
+phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -reporter tap
+phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -viewports [[1024,768][768,1024]]
+phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -cookies "cookie-name,cookie-value,cookie-name,cookie-value"
 ```
 
 ###Cookies
