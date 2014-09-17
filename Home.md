@@ -31,11 +31,12 @@ phantomjs viewjazzle.js -viewports [1024,768]] -url http://domain/page -spec jas
 ```
 
 ###Cookies
-As you can see in the third command-line example above, you may specify a string of name-value pairs for any cookies you need to set for the page you are going to run tests against.
+As you can see in the command-line example above, you may specify a string of name-value pairs for any cookies you need to set for the page you are going to run tests against.
 
 All cookies are cleared by default, and then set again for each responsive mode under test.
 
 ### viewjazzle-config.js ###
+The viewjazzle.config file allows you to set global defaults for all the viewjazzle tests. You can specify named parameters to override these in the command line call. Typically, set all your globals here, then just override as needed for specific test cases.
 ```
 /*global exports */
 /* define your viewjazzle configuration */
