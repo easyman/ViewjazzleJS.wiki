@@ -9,7 +9,7 @@ ViewjazzleJS provides a mechanism for running Jasmine tests for multiple web UI 
 
 _You will need to write a custom reporter that can group tests in a similar way to the custom TeamCity reporter if you want to use ViewjazzleJS with any other Jasmine console reporter. An example custom Tap reporter is also provided in the repo._
 
-## Supports command-line named parameters ##
+## Supports command-line named parameters
 Named parameters can be combined in any order, and override any viewjazzle.config settings.
 ```
 -cookies "cookie-name,cookie-value,cookie-name,cookie-value" (string array-like values)
@@ -19,6 +19,10 @@ Named parameters can be combined in any order, and override any viewjazzle.confi
 -url http://domain/page
 -viewports [[1024,768][768,1024]] (array of viewports, the convention is [width,height])
 ```
+#### A note on cookies
+You may specify a string of name-value pairs for any cookies you need to set for the page you are going to run viewjazzle tests against.
+
+All cookies are cleared by default for each of the viewport tests.
 
 ## Usage examples
 ### Command-line
@@ -29,12 +33,6 @@ phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page 
 phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -cookies "cookie-name,cookie-value,cookie-name,cookie-value"
 phantomjs viewjazzle.js -viewports [1024,768]] -url http://domain/page -spec jasmine-spec-file-path.js
 ```
-
-###Cookies
-As you can see in the command-line example above, you may specify a string of name-value pairs for any cookies you need to set for the page you are going to run tests against.
-
-All cookies are cleared by default, and then set again for each responsive mode under test.
-
 ### viewjazzle-config.js ###
 The viewjazzle.config file allows you to set global defaults for all the viewjazzle tests. You can specify named parameters to override these in the command line call. Typically, set all your globals here, then just override as needed for specific test cases.
 ```
