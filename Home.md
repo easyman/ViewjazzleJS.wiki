@@ -2,7 +2,7 @@
 
 ViewjazzleJS provides a mechanism for running Jasmine tests for multiple web UI screen sizes using PhantomJS.
 
-* Defines a parameterised input to PhantomJS e.g. phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page
+* Defines a parameterised input to PhantomJS
 * Provides a configuration module to define the viewport sizes (responsive modes) and additional parameters.
 * Option to render image of failed tests.
 * Option to provide configuration of Jasmine Console Reporter - default set to TeamCity.
@@ -17,6 +17,8 @@ _You will need to write a custom reporter that can group tests in a similar way 
 -url http://domain/page
 -viewports [[1024,768][768,1024]] (array of viewports, the convention is [width,height])
 
+The named parameters can be combined in any order.
+
 ## Usage examples
 ### Command-line
 ```
@@ -24,6 +26,7 @@ phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page
 phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -reporter tap
 phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -viewports [[1024,768][768,1024]]
 phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -cookies "cookie-name,cookie-value,cookie-name,cookie-value"
+phantomjs viewjazzle.js -viewports [1024,768]] -url http://domain/page -spec jasmine-spec-file-path.js
 ```
 
 ###Cookies
