@@ -27,7 +27,7 @@ All cookies are cleared by default for each of the viewport tests.
 #### A note on viewports
 You may specify an array of viewport arrays to define each of the viewports you want to tests. The viewport array uses the convention [width,height]. e.g. [[1024,768]]
 
-This will run the viewjazzle tests at just the landscape window size of 1024px wide x 768px high.
+This will run the viewjazzle tests at just the landscape window size of 1024 pixels wide x 768 pixels high.
 
 ## Usage examples
 ### Command-line
