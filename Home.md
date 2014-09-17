@@ -10,12 +10,14 @@ ViewjazzleJS provides a mechanism for running Jasmine tests for multiple web UI 
 _You will need to write a custom reporter that can group tests in a similar way to the custom TeamCity reporter if you want to use ViewjazzleJS with any other Jasmine console reporter. An example custom Tap reporter is also provided in the repo._
 
 ## Supports command-line named parameters (these also override and viewjazzle.config settings)
+```
 -cookies "cookie-name,cookie-value,cookie-name,cookie-value" (string array-like values)
 -render true/false
 -reporter tap/teamcity
 -spec jasmine-spec-file-path.js
 -url http://domain/page
 -viewports [[1024,768][768,1024]] (array of viewports, the convention is [width,height])
+```
 
 The named parameters can be combined in any order.
 
