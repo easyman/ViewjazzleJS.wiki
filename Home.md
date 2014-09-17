@@ -10,7 +10,7 @@ ViewjazzleJS provides a mechanism for running Jasmine tests for multiple web UI 
 _You will need to write a custom reporter that can group tests in a similar way to the custom TeamCity reporter if you want to use ViewjazzleJS with any other Jasmine console reporter. An example custom Tap reporter is also provided in the repo._
 
 ## Supports command-line named parameters
-Named parameters can be combined in any order, and override any viewjazzle.config settings.
+Named parameters can be combined in any order, and will override any viewjazzle.config settings.
 ```
 -cookies "cookie-name,cookie-value,cookie-name,cookie-value" (string array-like values)
 -render true/false
@@ -23,6 +23,11 @@ Named parameters can be combined in any order, and override any viewjazzle.confi
 You may specify a string of name-value pairs for any cookies you need to set for the page you are going to run viewjazzle tests against.
 
 All cookies are cleared by default for each of the viewport tests.
+
+#### A note on viewports
+You may specify an array of viewport arrays to define each of the viewports you want to tests. The viewport array uses the convention [width,height]. e.g. [[1024,768]]
+
+This will run the viewjazzle tests at just the landscape window size of 1024px wide x 768px high.
 
 ## Usage examples
 ### Command-line
