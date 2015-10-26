@@ -110,7 +110,7 @@ Within the Jasmine spec file we get the screen size (width and height) so we can
 }(this, this.jQuery || this.$));
 ```
 
-### reporters
+### Reporters
 #### Console
 I created a basic console reporter included in the repo in the \lib folder. This provides a human-readable output on the command-line.
 
