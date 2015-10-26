@@ -7,7 +7,7 @@ ViewjazzleJS provides a mechanism for running Jasmine tests for multiple web UI 
 * Option to render image of failed tests.
 * Option to provide configuration of Jasmine Console Reporter - default set to console.
 
-_You will need to write a custom reporter that can group tests in a similar way to the custom TeamCity reporter if you want to use ViewjazzleJS with any other build tool.
+You will need to write a custom reporter that can group tests in a similar way to the custom TeamCity reporter if you want to use ViewjazzleJS with any other build tool.
 
 ## Supports command-line named parameters
 Named parameters can be combined in any order, and will override any viewjazzle.config settings.
