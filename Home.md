@@ -34,7 +34,7 @@ This will run the viewjazzle tests at just the landscape window size of 1024px w
 ### Command-line
 ```
 phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page
-phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -reporter tap
+phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -reporter console
 phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -viewports [[1024,768][768,1024]]
 phantomjs viewjazzle.js -spec jasmine-spec-file-path.js -url http://domain/page -cookies "cookie-name,cookie-value,cookie-name,cookie-value"
 phantomjs viewjazzle.js -viewports [[1024,768]] -url http://domain/page -spec jasmine-spec-file-path.js
@@ -44,7 +44,7 @@ The viewjazzle.config file allows you to set global defaults for all the viewjaz
 ```
 /*global exports */
 /* define your viewjazzle configuration */
-exports.reporter = 'console';
+exports.reporter = 'teamcity';
 exports.ignoreMessages = ['jasmineDone', 'minimal-ui'];
 exports.jsLibraryPath = '';
 exports.jasminePath = 'lib/jasmine-2.1.0/';
