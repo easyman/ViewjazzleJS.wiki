@@ -123,4 +123,4 @@ You should be able to create your own reporter based on these customisations, fe
 ### Related sources
 PhantomJS https://github.com/ariya/phantomjs/wiki/API-Reference-WebPage
 
-Jasmine http://pivotal.github.io/jasmine/ standalone https://github.com/pivotal/jasmine
+Jasmine http://jasmine.github.io/ standalone https://github.com/pivotal/jasmine
